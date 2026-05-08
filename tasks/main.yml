@@ -1,0 +1,25 @@
+---
+# tasks file for httpd
+
+- name: install httpd server
+  ansible.builtin.yum:
+    name: httpd
+    state: present
+- name: Copy file and change owner, group and permission
+  ansible.builtin.copy:
+    src: files/redhat.txt
+    dest: /tmp/
+    owner: ansible
+    group: ansible
+    mode: '777'
+
+      #- name: Start and enable the httpd Service
+      #ansible.builtin.service:
+      #name: httpd
+      #state: started
+      #enabled: yes
+      #- name: Restart httpd service
+      #ansible.builtin.service:
+      #name: httpd
+      #state: restarted
+
